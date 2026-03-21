@@ -129,6 +129,9 @@ public:
         }
 
         void moverParaArea(string novaArea){
+            if(estaBloqueado()){
+                return;
+            }
             redefinirArea(novaArea);
         }
 };
