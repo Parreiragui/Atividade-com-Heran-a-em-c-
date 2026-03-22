@@ -3,12 +3,14 @@
 
 using namespace std;
 
-class AtivoCampo {
-private:
-    string tag;
+class AtivoCampo {  
+private:  /* Nesse caso, os atributos tag e bloqueado da classe AtivoCampo são privados, pois eles não precisam ser acessados 
+diretamente pela main ou outras classes. Assim, evita-se que os atributos sejam modificados de forma indesejada, garatindo o bom funcionamento do código */
+   
+    string tag; 
     bool bloqueado;
 
-protected:
+protected: /* O atributo area é protegido, pois esse será utilizado em uma classe filha da classe AtivoCampo */
     string area;
 
 
@@ -16,9 +18,11 @@ protected:
         area = novaArea;
     }
 
-public:
+public: /* Os métodos dessa classe são públicos, pois eles precisam ser acessados pela main ou por outras classes para 
+            realizarem diversas operações*/
+   
     AtivoCampo(string novaTag, string novaArea)
-        : tag(novaTag), bloqueado(false), area(novaArea) {}
+    : tag(novaTag), bloqueado(false), area(novaArea) {}
 
 
     string getTag() const {
@@ -41,9 +45,10 @@ public:
     }
 };
 
-
+/* Igualmente a classe AtivoCampo, a classe sensorNivel possui atributos privados, pois eles não precisam ser acessado externamente e 
+os métodos são públicos, visto que eles precisam ser utilizados em outras classes ou na main */
 class SensorNivel : public AtivoCampo {
-private:
+private: 
     double nivelAtual;
     double limiteAlto;
 
@@ -90,7 +95,7 @@ public:
              << " | limite alto: " << sensor.limiteAlto;
     }
 };
-
+// Semelhante aos dois últimos comentários, nessa classe também ocorre a mesma situação, onde os atributos são privados e os métodos públicos. //
 class BombaDosadora : public AtivoCampo {
 private:
     double vazaoPercentual;
